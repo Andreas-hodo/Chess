@@ -183,7 +183,7 @@ body{
     position: absolute;
 }
 .square{
-    cursor: grab;
+    cursor: pointer;
     width: 60px;
     height: 60px;
     align-items: center;
