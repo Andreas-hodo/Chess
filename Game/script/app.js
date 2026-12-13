@@ -1695,14 +1695,12 @@ class Piece{
     this.#pieceElement.removeEventListener("ResponsiveDragCancel",this.#DragCancel)
   }
   #DragStartEvent(e){
-    e.detail.element.style.cursor = "grabbing"
     e.detail.element.draggable = true
     Arrows.clear()
     let piece = game.getBoard().getPiece(e.target.id)
     piece.drag(piece)
   }
   #DropEvent(e){
-    e.detail.drag.style.cursor = "grab"
     e.detail.drop.style.borderColor = "black"
     let board = game.getBoard()
     let piece = board.getPiece(e.detail.drag.id)
@@ -1711,7 +1709,6 @@ class Piece{
   }
   #DragCancel(e){
     e.detail.element.style.borderColor = "black" 
-    e.detail.button.style.cursor = "grab"
     let board = game.getBoard()
     board.removeSquaresColor()
     board.highlightLastMove()
